@@ -24,15 +24,17 @@
   <button class="si" data-go="settings">⚙️ <span data-i18n="ng">Settings</span></button>
   <button class="si replay">🔊 <span data-i18n="nt">Tutorial / Seekhein 🔊</span></button>
 </aside>
+
 <main>
 <section class="view" id="v-home">
+  <div class="blob b1"></div><div class="blob b2"></div>
   <div class="hero">
     <div>
       <span class="badge float" data-i18n="hb">Built for Bharat • Voice-First Counter Engine</span>
       <h1 data-i18n="hh">Speak Your Udhaar. Keep Your Hands on the Counter.</h1>
       <p class="sub" data-i18n="hs">BolKhata replaces 8-tap manual typing with 3-second Hinglish speech — your udhaar ledger and inventory update together.</p>
-      <button class="pill cta" data-go="counter" data-i18n="c1">Launch Counter App →</button>
-      <button class="pill" id="tryTut" data-i18n="c2">Try Interactive Tutorial</button>
+      <div class="ctas"><button class="pill cta" data-go="counter" data-i18n="c1">Launch Counter App →</button><button class="pill" id="tryTut" data-i18n="c2">Try Interactive Tutorial</button></div>
+      <div class="trust mono"><span>⚡ ~3 sec / entry</span><span>🔒 Data stays on your device</span><span>📴 Works offline</span></div>
     </div>
     <div class="card prev float">
       <div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -40,18 +42,68 @@
       <div id="pv"><span class="badge">Ramesh Sharma +₹140</span> <span class="badge">Doodh −2 packet</span></div>
     </div>
   </div>
-  <h2 data-i18n="hw">How it works</h2>
-  <div class="grid3">
-    <div class="card pad"><b class="mono">01</b><h3 data-i18n="w1">Tap &amp; Speak in Hinglish</h3></div>
-    <div class="card pad"><b class="mono">02</b><h3 data-i18n="w2">Instant Dual-Table Sync</h3><small>Udhaar + Inventory</small></div>
-    <div class="card pad"><b class="mono">03</b><h3 data-i18n="w3">Spoken Readback &amp; Dispute-Free History</h3></div>
+
+  <div class="marquee"><div class="mq mono"></div></div>
+
+  <div class="grid4 stats rv">
+    <div class="card"><b class="mono" data-count="13" data-suf="M+">0</b><small>Kirana stores in India</small></div>
+    <div class="card"><b class="mono" data-count="3" data-suf=" sec">0</b><small>to log udhaar + stock</small></div>
+    <div class="card"><b class="mono" data-count="5" data-suf="">0</b><small>counter safeguards built in</small></div>
+    <div class="card"><b class="mono" data-count="0" data-suf=" keys">0</b><small>API keys needed</small></div>
   </div>
-  <h2 data-i18n="sh">Built for Real Kirana Counters</h2>
-  <div class="grid4 hov">
-    <div class="card pad"><h3 data-i18n="f1">Push-to-Talk Mischief Protection</h3><small>No always-on mic.</small></div>
-    <div class="card pad"><h3 data-i18n="f2">Duplicate Name Split Picker</h3><small>Kaunse Ramesh?</small></div>
-    <div class="card pad"><h3 data-i18n="f3">Fractional Hindi Units</h3><small>aadha / pav / sawa</small></div>
-    <div class="card pad"><h3 data-i18n="f4">Zero-API-Key Local Engine</h3><small>100% offline-ready.</small></div>
+
+  <h2 class="rv" data-i18n="sf">Sound familiar?</h2>
+  <div class="grid3 rv">
+    <div class="card pad pain tilt"><span class="em">📒</span><h3>Khata bheeg gaya, page fat gaya</h3><small>Paper ledgers get lost, smudged, and can't be searched.</small></div>
+    <div class="card pad pain tilt"><span class="em">🧮</span><h3>“Maine toh 200 hi liye the!”</h3><small>No timestamped history means arguments at the counter.</small></div>
+    <div class="card pad pain tilt"><span class="em">🙌</span><h3>Haath busy, gaahak line mein</h3><small>You can't type with a packet of atta in one hand.</small></div>
+  </div>
+
+  <div class="grid2 rv" style="margin-top:1.2rem">
+    <div class="card pad bad"><h3>😮‍💨 Old way</h3><ul class="vs"><li>Open app → find customer → type amount → pick item → save</li><li>~8 taps per entry</li><li>Stock updated separately (or never)</li><li>Two "Ramesh"? Wrong one gets charged</li></ul></div>
+    <div class="card pad good"><h3>🎙️ BolKhata way</h3><ul class="vs"><li>Say one Hinglish sentence</li><li>Udhaar + stock update together</li><li>Spoken readback, 8-second undo</li><li>“Kaunse Ramesh?” picker prevents mix-ups</li></ul></div>
+  </div>
+
+  <h2 class="rv" data-i18n="hw">How it works</h2>
+  <div class="grid3 rv">
+    <div class="card pad tilt"><b class="mono">01</b><h3 data-i18n="w1">Tap &amp; Speak in Hinglish</h3></div>
+    <div class="card pad tilt"><b class="mono">02</b><h3 data-i18n="w2">Instant Dual-Table Sync</h3><small>Udhaar + Inventory</small></div>
+    <div class="card pad tilt"><b class="mono">03</b><h3 data-i18n="w3">Spoken Readback &amp; Dispute-Free History</h3></div>
+  </div>
+
+  <h2 class="rv" data-i18n="uh">Under the hood</h2>
+  <div class="rv">
+    <div class="pipe">
+      <div class="card node">🎤<small>Mic</small></div><i class="ar">→</i>
+      <div class="card node">📝<small>Speech-to-text</small></div><i class="ar">→</i>
+      <div class="card node">🧠<small>Hinglish parser</small></div><i class="ar">→</i>
+      <div class="card node">🛡️<small>5 safeguards</small></div><i class="ar">→</i>
+      <div class="card node">📒<small>Ledger + stock</small></div>
+    </div>
+    <div class="code mono" style="margin-top:1rem">
+      <div><span style="opacity:.6">heard</span> “Ramesh Sharma ke 140 rupaye udhaar likho aur 2 packet doodh kam karo”</div>
+      <div>{ intent: "add_udhaar", customer: "Ramesh Sharma", amount: 140 }</div>
+      <div>{ intent: "deduct_stock", item: "Doodh", qty: 2, unit: "packet" }</div>
+      <div>✓ “Ramesh Sharma ka 140 rupaye udhaar likh diya”</div>
+    </div>
+  </div>
+
+  <h2 class="rv" data-i18n="bs">Boliye aur dekhiye</h2>
+  <div class="grid3 rv">
+    <button class="card say tilt" data-say="Ramesh Sharma ke 140 rupaye udhaar likho aur 2 packet doodh kam karo"><b>🧾 Udhaar + stock</b><small>“Ramesh Sharma ke 140 rupaye udhaar likho aur 2 packet doodh kam karo”</small></button>
+    <button class="card say tilt" data-say="Sunita Devi ne 300 rupaye jama kiye"><b>💰 Payment</b><small>“Sunita Devi ne 300 rupaye jama kiye”</small></button>
+    <button class="card say tilt" data-say="Aadha kilo cheeni kam karo"><b>⚖️ Hindi fractions</b><small>“Aadha kilo cheeni kam karo”</small></button>
+    <button class="card say tilt" data-say="Ramesh ke 200 rupaye udhaar likho"><b>👥 Same name?</b><small>“Ramesh ke 200 rupaye udhaar likho”</small></button>
+    <button class="card say tilt" data-say="Imran Shaikh ka hisaab dikhao"><b>📖 Hisaab</b><small>“Imran Shaikh ka hisaab dikhao”</small></button>
+    <button class="card say tilt" data-say="Anil Gupta ke 300 rupaye udhaar likho"><b>🆕 New customer</b><small>“Anil Gupta ke 300 rupaye udhaar likho”</small></button>
+  </div>
+
+  <h2 class="rv" data-i18n="sh">Built for Real Kirana Counters</h2>
+  <div class="grid4 hov rv">
+    <div class="card pad tilt"><h3 data-i18n="f1">Push-to-Talk Mischief Protection</h3><small>No always-on mic.</small></div>
+    <div class="card pad tilt"><h3 data-i18n="f2">Duplicate Name Split Picker</h3><small>Kaunse Ramesh?</small></div>
+    <div class="card pad tilt"><h3 data-i18n="f3">Fractional Hindi Units</h3><small>aadha / pav / sawa</small></div>
+    <div class="card pad tilt"><h3 data-i18n="f4">Zero-API-Key Local Engine</h3><small>100% offline-ready.</small></div>
   </div>
 </section>
 
@@ -132,6 +184,7 @@
 <div id="dock" hidden>
   <div id="toast"></div>
   <div class="dk"><canvas id="wave"></canvas><div class="mono" id="tr"></div><button id="mic" class="mic" data-i18n="mic">🎤 Tap to Speak</button></div>
+  <div class="mrow"><button class="pill" id="mlang"></button><input id="typed" class="in" placeholder="Ya type karo: Ramesh ke 200 rupaye udhaar likho ↵"></div>
   <div class="chips" id="chips"></div>
 </div>
 
