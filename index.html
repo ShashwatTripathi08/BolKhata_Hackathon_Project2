@@ -1,146 +1,145 @@
-<!doctype html>
-<html lang="en-IN">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BolKhata — Voice Kirana Ledger</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BolKhata — Voice-First Kirana Ledger</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <h1>Bol<em>Khata</em></h1>
-    <span class="live"><i class="dot"></i>Counter Live • Hindi + English</span>
-    <span class="pill muted">Regional Languages — Phase 2</span>
+<nav id="nav">
+  <b class="logo" data-go="home">BolKhata</b>
+  <div class="tabs">
+    <button class="pill" data-go="home" data-i18n="nh">Home</button>
+    <button class="pill" data-go="counter" data-i18n="nc">Counter Ledger</button>
+    <button class="pill" data-go="stats" data-i18n="ns">Statistics</button>
+    <button class="pill" data-go="settings" data-i18n="ng">Settings</button>
+    <button class="pill replay" data-i18n="nt">Tutorial / Seekhein 🔊</button>
   </div>
-  <div class="top-actions">
-    <button id="muteBtn" class="btn pill" aria-pressed="false" aria-label="Mute voice">🔊</button>
-    <button id="tutBtn" class="btn pill lav">Tutorial / Seekhein 🔊</button>
-    <button id="setBtn" class="btn pill" aria-label="Settings">⚙️</button>
-  </div>
-</header>
-
+  <span class="live"><i class="dot"></i><span data-i18n="lv">Counter Live • Hindi + English</span> <em data-i18n="p2">Regional Languages — Phase 2</em></span>
+  <button class="pill" id="langBtn">EN / हिंदी</button>
+  <button class="pill" id="themeBtn" aria-label="Theme">🌙</button>
+</nav>
 <main>
-  <section class="kpis" aria-label="Summary">
-    <article class="card kpi forest"><span class="lbl">Total Udhaar Receivable</span><b class="mono big" id="kUdhaar">₹0</b></article>
-    <article class="card kpi"><span class="lbl">Jama (Collected Today)</span><b class="mono big" id="kJama">₹0</b></article>
-    <article class="card kpi"><span class="lbl">Low-Stock Alerts</span><b class="mono big" id="kLow">0</b><span class="pill amber" id="lowNames">Sab stock theek hai</span></article>
-  </section>
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <span class="badge float" data-i18n="hb">Built for Bharat • Voice-First Counter Engine</span>
+      <h1 data-i18n="hh">Speak Your Udhaar. Keep Your Hands on the Counter.</h1>
+      <p class="sub" data-i18n="hs">BolKhata replaces 8-tap manual typing with 3-second Hinglish speech — your udhaar ledger and inventory update together.</p>
+      <button class="pill cta" data-go="counter" data-i18n="c1">Launch Counter App →</button>
+      <button class="pill" id="tryTut" data-i18n="c2">Try Interactive Tutorial</button>
+    </div>
+    <div class="card prev float">
+      <div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="mono" id="tw"></p>
+      <div id="pv"><span class="badge">Ramesh Sharma +₹140</span> <span class="badge">Doodh −2 packet</span></div>
+    </div>
+  </div>
+  <h2 data-i18n="hw">How it works</h2>
+  <div class="grid3">
+    <div class="card pad"><b class="mono">01</b><h3 data-i18n="w1">Tap &amp; Speak in Hinglish</h3></div>
+    <div class="card pad"><b class="mono">02</b><h3 data-i18n="w2">Instant Dual-Table Sync</h3><small>Udhaar + Inventory</small></div>
+    <div class="card pad"><b class="mono">03</b><h3 data-i18n="w3">Spoken Readback &amp; Dispute-Free History</h3></div>
+  </div>
+  <h2 data-i18n="sh">Built for Real Kirana Counters</h2>
+  <div class="grid4 hov">
+    <div class="card pad"><h3 data-i18n="f1">Push-to-Talk Mischief Protection</h3><small>No always-on mic.</small></div>
+    <div class="card pad"><h3 data-i18n="f2">Duplicate Name Split Picker</h3><small>Kaunse Ramesh?</small></div>
+    <div class="card pad"><h3 data-i18n="f3">Fractional Hindi Units</h3><small>aadha / pav / sawa</small></div>
+    <div class="card pad"><h3 data-i18n="f4">Zero-API-Key Local Engine</h3><small>100% offline-ready.</small></div>
+  </div>
+</section>
 
-  <section class="work">
-    <div class="card panel">
-      <div class="ph"><h2>Customer Udhaar Ledger</h2><button id="addCust" class="btn pill sm">+ Add Customer</button></div>
-      <input id="search" class="input" type="search" placeholder="Search customer / landmark…" aria-label="Search customers">
-      <ul id="custList" class="list"></ul>
+<section class="view" id="v-counter">
+  <p class="mut" id="shopn"></p>
+  <div class="grid3 kpis">
+    <div class="card k forest"><small data-i18n="k1">Total Udhaar Receivable</small><b class="mono" id="k1">₹0</b></div>
+    <div class="card k"><small data-i18n="k2">Jama Collected Today</small><b class="mono" id="k2">₹0</b></div>
+    <div class="card k amber"><small data-i18n="k3">Low-Stock Alerts</small><b class="mono" id="k3">0</b></div>
+  </div>
+  <div class="split">
+    <div class="card pnl">
+      <div class="ph"><h3 data-i18n="pc">Customer Udhaar Ledger</h3><button class="pill" id="addC" data-i18n="ac">+ Add Customer</button></div>
+      <input id="cq" class="in" placeholder="Search…"><div id="clist"></div>
     </div>
-    <div class="card panel">
-      <div class="ph"><h2>Store Inventory</h2><button id="addItem" class="btn pill sm">+ Add Item</button></div>
-      <ul id="invList" class="list"></ul>
+    <div class="card pnl">
+      <div class="ph"><h3 data-i18n="pi">Store Inventory</h3><button class="pill" id="addI" data-i18n="ai">+ Add Item</button></div>
+      <div id="ilist"></div>
     </div>
-  </section>
+  </div>
+</section>
+
+<section class="view" id="v-stats">
+  <div class="ph"><h2 data-i18n="st">Statistics</h2>
+    <div class="seg"><button class="pill on" data-pm="m" data-i18n="pm">Monthly</button><button class="pill" data-pm="y" data-i18n="py">Yearly</button></div>
+    <select id="msel" class="in"></select><span class="mono" id="fy" hidden>FY 2026 — Jan to Dec</span></div>
+  <div class="grid4">
+    <div class="card k forest"><small data-i18n="a1">Total Udhaar Issued</small><b class="mono" id="s1">₹0</b></div>
+    <div class="card k"><small data-i18n="a2">Total Jama Collected</small><b class="mono" id="s2">₹0</b></div>
+    <div class="card k"><small data-i18n="a3">Net Recovery Rate</small><b class="mono" id="s3">0%</b></div>
+    <div class="card k"><small data-i18n="a4">Voice Transactions Logged</small><b class="mono" id="s4">0</b></div>
+  </div>
+  <div class="card pnl"><h3 data-i18n="ch1">Udhaar Issued vs Jama Collected</h3><canvas id="ch"></canvas><div id="tip" class="tip mono"></div></div>
+  <div class="card pnl"><h3 data-i18n="ch2">Top Credit Customers &amp; Inventory Velocity</h3><div class="two"><div id="topc"></div><div id="topi"></div></div></div>
+  <div class="card pnl">
+    <div class="ph"><h3 data-i18n="lg">Ledger Database</h3><input id="lq" class="in" placeholder="Search…">
+      <select id="lt" class="in"><option value="">All<option value="udhaar">Udhaar<option value="jama">Jama<option value="stock">Stock</select>
+      <button class="pill cta" id="csv" data-i18n="ex">Export CSV</button></div>
+    <div class="scroll"><table id="ltab"></table></div>
+  </div>
+</section>
+
+<section class="view" id="v-settings">
+  <h2 data-i18n="se">Settings</h2>
+  <div class="card pnl"><h3 data-i18n="sp">Shopkeeper Profile &amp; Store Data</h3>
+    <label>Shop Name<input class="in" data-f="shop"></label><label>Owner Name<input class="in" data-f="owner"></label>
+    <label>Shop Location<input class="in" data-f="loc"></label><label>UPI ID<input class="in" data-f="upi"></label>
+    <p class="mono" id="sum"></p></div>
+  <div class="card pnl"><h3 data-i18n="sl">Appearance &amp; Language</h3>
+    <label class="sw"><span data-i18n="sd">Dark Mode</span><input type="checkbox" id="tgT"><i></i></label>
+    <div class="seg"><button class="pill" data-l="en">English</button><button class="pill" data-l="hi">हिंदी</button></div>
+    <label class="sw"><span data-i18n="sv">Voice Readback &amp; Sound Effects</span><input type="checkbox" id="tgV"><i></i></label></div>
+  <div class="card pnl"><h3 data-i18n="sm">Data Management</h3>
+    <button class="pill" id="bk" data-i18n="eb">Export Full Backup (JSON)</button>
+    <button class="pill" id="ec2" data-i18n="ec">Export Ledger (CSV)</button>
+    <button class="pill" id="rst" data-i18n="rd">Reset Demo Data</button></div>
+  <div class="card pnl"><h3 data-i18n="sa">AI Engine</h3>
+    <input type="password" class="in" id="gk" placeholder="Gemini API key (optional)">
+    <p class="mut" id="gs">Gemini API key not set — running Local Hinglish Engine (100% Free &amp; Offline-Ready)</p></div>
+</section>
 </main>
 
-<div id="toastHost" aria-live="polite"></div>
-
-<footer class="dock" id="dock">
-  <div class="dock-in">
-    <div id="transcript" class="transcript">Mic dabaiye aur boliye… (Spacebar bhi chalega)</div>
-    <div class="dock-row">
-      <canvas id="wave" aria-hidden="true"></canvas>
-      <button id="micBtn" class="mic" aria-label="Tap to Speak"><span id="micLbl">Tap to Speak</span></button>
-    </div>
-    <div class="chips" aria-label="Quick Voice Demo Chips">
-      <span class="chips-l">Quick Voice Demo:</span>
-      <button class="chip" data-demo="Ramesh Sharma ke 140 rupaye udhaar likho aur 2 packet doodh stock se kam karo">Multi-intent</button>
-      <button class="chip" data-demo="Ramesh ke 200 rupaye udhaar likho">Duplicate name</button>
-      <button class="chip" data-demo="Sunita ji ne 500 rupaye jama kiye aur aadha kilo cheeni stock se kam karo">Fractional stock</button>
-      <button class="chip" data-demo="Suresh ke udhaar likho">Missing amount</button>
-      <button class="chip" data-demo="Kavita Joshi ke 300 rupaye udhaar likho">New customer</button>
-      <button class="chip" data-demo="Sures ke 50 rupaye jama aur 2 packet Tata Namak stock se kam karo">Fuzzy match</button>
-      <button class="chip" data-demo="Ramesh Sharma ka hisaab dikhao">Hisaab</button>
-    </div>
+<footer>
+  <div>
+    <b class="wm">BolKhata</b>
+    <p class="grot" data-i18n="ft">Voice-First Counter Intelligence for India's 13M+ Kirana Stores</p>
+    <div class="fl"><button class="lnk" data-go="home">Home</button><button class="lnk" data-go="counter">Counter Ledger</button><button class="lnk" data-go="stats">Statistics</button><button class="lnk" data-go="settings">Settings</button><button class="lnk replay">Replay Tutorial</button></div>
   </div>
+  <div class="card sig mono">
+    Created by: <b>Shashwat Tripathi</b><br>
+    B.Tech CSE (AI &amp; ML) • Thakur College of Engineering &amp; Technology (TCET), Mumbai<br>
+    GitHub: <a href="https://github.com/shashwattripathi08" target="_blank" rel="noopener">github.com/shashwattripathi08</a><br>
+    Built For: Scaler × Wispr Flow Hackathon 2026
+  </div>
+  <p class="bot grot">© 2026 BolKhata by Shashwat Tripathi • Crafted with Zero-Key Local Voice AI.</p>
 </footer>
 
-<div id="scrim" class="scrim"></div>
-
-<!-- Duplicate Name Picker -->
-<div class="modal wide" id="pickerModal" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
-  <h3 id="pickTitle">Kaunse?</h3>
-  <p class="muted-t">Ek se zyada naam mile — sahi customer chuniye</p>
-  <div class="pick-grid" id="pickGrid"></div>
-  <button class="btn pill" data-cancel>Cancel</button>
+<div id="dock" hidden>
+  <div id="toast"></div>
+  <div class="dk"><canvas id="wave"></canvas><div class="mono" id="tr"></div><button id="mic" class="mic" data-i18n="mic">🎤 Tap to Speak</button></div>
+  <div class="chips" id="chips"></div>
 </div>
 
-<!-- Missing Amount Keypad -->
-<div class="modal" id="keypadModal" role="dialog" aria-modal="true" aria-labelledby="kTitle">
-  <h3 id="kTitle">Amount samajh nahi aaya — kitne rupaye likhne hain?</h3>
-  <div class="kdisp mono" id="kDisp">₹ 0</div>
-  <div class="keys" id="keys">
-    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
-    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
-    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
-    <button data-k="." id="kDot">.</button><button data-k="0">0</button><button data-k="b" aria-label="Backspace">⌫</button>
-  </div>
-  <div class="row-btns">
-    <button class="btn pill forest-b" id="kSave">Save ✓</button>
-    <button class="btn pill lav" id="kRe">🎙️ Re-speak</button>
-    <button class="btn pill" data-cancel>Cancel</button>
+<div id="modal"><div class="sheet"></div></div>
+
+<div id="tut" hidden role="dialog" aria-modal="true">
+  <div class="card tc">
+    <button class="pill x" id="tx" aria-label="Close">✕</button>
+    <div id="tdots"></div><div id="tbody"></div>
+    <div class="tnav"><button class="pill" id="tback" data-i18n="tb">← Back</button><button class="pill" id="tskip" data-i18n="tk">Skip Tutorial</button><button class="pill cta" id="tnext">Next →</button></div>
   </div>
 </div>
-
-<!-- Duplicate Guard -->
-<div class="modal warn" id="dupModal" role="alertdialog" aria-modal="true">
-  <h3>⚠️ Ruko!</h3>
-  <p id="dupMsg" class="mono"></p>
-  <div class="row-btns">
-    <button class="btn pill" id="dupForce">Force Save Anyway</button>
-    <button class="btn pill lav" id="dupNo">Cancel</button>
-  </div>
-</div>
-
-<!-- New Entry Drawer -->
-<aside class="drawer" id="entryDrawer" aria-label="New Entry">
-  <div class="dh"><h3>New Entry</h3><button class="btn pill sm" data-cancel aria-label="Close">✕</button></div>
-  <p class="muted-t">Naam match nahi hua — confirm karke save karein.</p>
-  <div class="seg">
-    <label><input type="radio" name="etype" id="etype-customer" value="customer" checked><span class="pill">Customer</span></label>
-    <label><input type="radio" name="etype" id="etype-item" value="item"><span class="pill">Item</span></label>
-  </div>
-  <label class="fld">Naam<input id="eName" class="input" autocomplete="off"></label>
-  <label class="fld only-c">Landmark / Tag<input id="eTag" class="input" placeholder="e.g. Near Sai Mandir"></label>
-  <label class="fld only-c">Opening udhaar (₹)<input id="eBal" class="input mono" type="number" min="0" inputmode="decimal"></label>
-  <label class="fld only-i" hidden>Unit
-    <select id="eUnit" class="input"><option>packet</option><option>kg</option><option>litre</option><option>peti</option></select>
-  </label>
-  <label class="fld only-i" hidden>Opening stock<input id="eQty" class="input mono" type="number" min="0" step="0.01" inputmode="decimal"></label>
-  <label class="fld only-i" hidden>Low-stock threshold<input id="eLow" class="input mono" type="number" min="0" step="0.01" inputmode="decimal"></label>
-  <button class="btn pill forest-b" id="eSave">Save Entry ✓</button>
-</aside>
-
-<!-- Settings Drawer -->
-<aside class="drawer" id="settingsDrawer" aria-label="Settings">
-  <div class="dh"><h3>Settings</h3><button class="btn pill sm" data-cancel aria-label="Close">✕</button></div>
-  <label class="fld">Gemini API Key (optional)<input id="gKey" class="input mono" type="password" placeholder="AIza…" autocomplete="off"></label>
-  <p class="pill amber" id="gStat">Gemini API key not set — running Local Hinglish Engine</p>
-  <hr>
-  <button class="btn pill" id="resetBtn" style="background:var(--accent-coral)">Reset Demo Data</button>
-</aside>
-
-<!-- Tutorial Drawer -->
-<aside class="drawer side" id="tutDrawer" aria-label="Tutorial">
-  <div class="dh"><h3>Seekhein</h3><button class="btn pill sm" id="tutSkip">Skip ✕</button></div>
-  <div id="tutBody"></div>
-  <div class="tut-nav">
-    <button class="btn pill" id="tutPrev">← Peeche</button>
-    <span id="tutDots" class="dots"></span>
-    <button class="btn pill forest-b" id="tutNext">Aage →</button>
-  </div>
-</aside>
-
 <script src="parser.js"></script>
 <script src="app.js"></script>
 </body>
