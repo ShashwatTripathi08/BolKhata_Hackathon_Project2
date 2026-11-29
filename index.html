@@ -8,18 +8,22 @@
 </head>
 <body>
 <nav id="nav">
+  <button class="pill burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
   <b class="logo" data-go="home">BolKhata</b>
-  <div class="tabs">
-    <button class="pill" data-go="home" data-i18n="nh">Home</button>
-    <button class="pill" data-go="counter" data-i18n="nc">Counter Ledger</button>
-    <button class="pill" data-go="stats" data-i18n="ns">Statistics</button>
-    <button class="pill" data-go="settings" data-i18n="ng">Settings</button>
-    <button class="pill replay" data-i18n="nt">Tutorial / Seekhein 🔊</button>
-  </div>
   <span class="live"><i class="dot"></i><span data-i18n="lv">Counter Live • Hindi + English</span> <em data-i18n="p2">Regional Languages — Phase 2</em></span>
+  <span class="sp"></span>
   <button class="pill" id="langBtn">EN / हिंदी</button>
   <button class="pill" id="themeBtn" aria-label="Theme">🌙</button>
 </nav>
+<div id="scrim"></div>
+<aside id="side" aria-label="Menu">
+  <div class="sh"><b class="logo">BolKhata</b><button class="pill" id="sclose" aria-label="Close">✕</button></div>
+  <button class="si" data-go="home">🏠 <span data-i18n="nh">Home</span></button>
+  <button class="si" data-go="counter">🧾 <span data-i18n="nc">Counter Ledger</span></button>
+  <button class="si" data-go="stats">📊 <span data-i18n="ns">Statistics</span></button>
+  <button class="si" data-go="settings">⚙️ <span data-i18n="ng">Settings</span></button>
+  <button class="si replay">🔊 <span data-i18n="nt">Tutorial / Seekhein 🔊</span></button>
+</aside>
 <main>
 <section class="view" id="v-home">
   <div class="hero">
