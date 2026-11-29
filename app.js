@@ -8,17 +8,17 @@ const fdt = t => { const d = new Date(t); return `${pad(d.getDate())}/${pad(d.ge
 const mid = t => { const d = new Date(t); d.setHours(0,0,0,0); return +d; };
 
 /* ---------- i18n ---------- */
-const H = {nh:'होम',nc:'काउंटर खाता',ns:'आँकड़े',ng:'सेटिंग्स',nt:'सीखें 🔊',lv:'काउंटर लाइव • हिंदी + English',p2:'क्षेत्रीय भाषाएँ — फेज़ 2',hb:'भारत के लिए • आवाज़-प्रथम काउंटर इंजन',hh:'अपना उधार बोलिए। हाथ काउंटर पर रखिए।',hs:'BolKhata 8-टैप टाइपिंग की जगह 3 सेकंड की हिंग्लिश बोली से उधार और स्टॉक एक साथ अपडेट करता है।',c1:'काउंटर ऐप खोलें →',c2:'इंटरैक्टिव ट्यूटोरियल',hw:'कैसे काम करता है',w1:'टैप करें और हिंग्लिश में बोलें',w2:'उधार + स्टॉक तुरंत सिंक',w3:'बोलकर पुष्टि और विवाद-मुक्त इतिहास',sh:'असली किराना काउंटर के लिए',f1:'पुश-टू-टॉक शरारत सुरक्षा',f2:'एक जैसे नाम का पिकर',f3:'आधा/पाव/सवा जैसी इकाइयाँ',f4:'बिना API-की लोकल इंजन',k1:'कुल बकाया उधार',k2:'आज की जमा राशि',k3:'कम स्टॉक चेतावनी',pc:'ग्राहक उधार खाता',pi:'दुकान का स्टॉक',ac:'+ ग्राहक जोड़ें',ai:'+ सामान जोड़ें',mic:'🎤 बोलने के लिए टैप करें',st:'आँकड़े',pm:'मासिक',py:'वार्षिक',a1:'कुल उधार दिया',a2:'कुल जमा वसूली',a3:'वसूली दर',a4:'वॉइस लेनदेन',ch1:'उधार बनाम जमा',ch2:'शीर्ष ग्राहक और तेज़ बिकने वाला सामान',lg:'खाता डेटाबेस',ex:'CSV निर्यात',se:'सेटिंग्स',sp:'दुकानदार प्रोफ़ाइल और डेटा',sd:'डार्क मोड',sl:'दिखावट और भाषा',sv:'आवाज़ पुष्टि और ध्वनि',sm:'डेटा प्रबंधन',eb:'पूरा बैकअप (JSON)',ec:'खाता निर्यात (CSV)',rd:'डेमो डेटा रीसेट',sa:'AI इंजन',ft:'भारत के 1.3 करोड़+ किराना दुकानों के लिए वॉइस-फर्स्ट काउंटर इंटेलिजेंस',tb:'← पीछे',tk:'ट्यूटोरियल छोड़ें'};
+const H = {nh:'होम',nc:'काउंटर खाता',ns:'आँकड़े',ng:'सेटिंग्स',nt:'सीखें 🔊',lv:'काउंटर लाइव • हिंदी + English',p2:'क्षेत्रीय भाषाएँ — फेज़ 2',hb:'भारत के लिए • आवाज़-प्रथम काउंटर इंजन',hh:'अपना उधार बोलिए। हाथ काउंटर पर रखिए।',hs:'BolKhata 8-टैप टाइपिंग की जगह 3 सेकंड की हिंग्लिश बोली से उधार और स्टॉक एक साथ अपडेट करता है।',c1:'काउंटर ऐप खोलें →',c2:'इंटरैक्टिव ट्यूटोरियल',hw:'कैसे काम करता है',w1:'टैप करें और हिंग्लिश में बोलें',w2:'उधार + स्टॉक तुरंत सिंक',w3:'बोलकर पुष्टि और विवाद-मुक्त इतिहास',sh:'असली किराना काउंटर के लिए',f1:'पुश-टू-टॉक शरारत सुरक्षा',f2:'एक जैसे नाम का पिकर',f3:'आधा/पाव/सवा जैसी इकाइयाँ',f4:'बिना API-की लोकल इंजन',sf:'क्या यह जाना-पहचाना है?',uh:'अंदर क्या चलता है',bs:'बोलिए और देखिए',k1:'कुल बकाया उधार',k2:'आज की जमा राशि',k3:'कम स्टॉक चेतावनी',pc:'ग्राहक उधार खाता',pi:'दुकान का स्टॉक',ac:'+ ग्राहक जोड़ें',ai:'+ सामान जोड़ें',mic:'🎤 बोलने के लिए टैप करें',st:'आँकड़े',pm:'मासिक',py:'वार्षिक',a1:'कुल उधार दिया',a2:'कुल जमा वसूली',a3:'वसूली दर',a4:'वॉइस लेनदेन',ch1:'उधार बनाम जमा',ch2:'शीर्ष ग्राहक और तेज़ बिकने वाला सामान',lg:'खाता डेटाबेस',ex:'CSV निर्यात',se:'सेटिंग्स',sp:'दुकानदार प्रोफ़ाइल और डेटा',sd:'डार्क मोड',sl:'दिखावट और भाषा',sv:'आवाज़ पुष्टि और ध्वनि',sm:'डेटा प्रबंधन',eb:'पूरा बैकअप (JSON)',ec:'खाता निर्यात (CSV)',rd:'डेमो डेटा रीसेट',sa:'AI इंजन',ft:'भारत के 1.3 करोड़+ किराना दुकानों के लिए वॉइस-फर्स्ट काउंटर इंटेलिजेंस',tb:'← पीछे',tk:'ट्यूटोरियल छोड़ें'};
 const DY = {
- en:{today:'Today',yday:'Yesterday',dago:'days ago',last:'Last',edit:'✏️ Edit Manually',respeak:'🎤 Re-speak',nop:'Samajh nahi aaya — dobara boliye',ambig:'Multiple matches — pick one (open Counter Ledger)',noamt:'Amount samajh nahi aaya — kitne rupaye likhne hain?',nofind:'Customer not found',noitem:'Item not found',noqty:'Quantity samajh nahi aayi',which:'Kaunse',newe:'New Entry',name:'Name',tag:'Landmark',save:'Save',listen:'Suno (Listen)',start:'Start Using BolKhata →',next:'Next →',idle:'Press Tap to Speak…',lis:'Listening…',nomic:'Speech not supported here — use the demo chips',dup:'Duplicate entry detected — ',dup2:' already logged just now',force:'Force Save Anyway',cancel:'Cancel',done:'✓ Executed on Ledger',confirm:'Reset all data to the demo dataset?'},
- hi:{today:'आज',yday:'कल',dago:'दिन पहले',last:'आखिरी',edit:'✏️ हाथ से बदलें',respeak:'🎤 फिर बोलें',nop:'समझ नहीं आया — दोबारा बोलिए',ambig:'कई मिले — एक चुनिए',noamt:'राशि समझ नहीं आई — कितने रुपये लिखने हैं?',nofind:'ग्राहक नहीं मिला',noitem:'सामान नहीं मिला',noqty:'मात्रा समझ नहीं आई',which:'कौन से',newe:'नई एंट्री',name:'नाम',tag:'पहचान',save:'सेव',listen:'सुनो',start:'BolKhata शुरू करें →',next:'आगे →',idle:'बोलने के लिए टैप करें…',lis:'सुन रहा हूँ…',nomic:'यहाँ स्पीच उपलब्ध नहीं — डेमो चिप्स आज़माएँ',dup:'डुप्लिकेट एंट्री — ',dup2:' अभी दर्ज हो चुके हैं',force:'फिर भी सेव करें',cancel:'रद्द',done:'✓ खाते में दर्ज',confirm:'सारा डेटा डेमो पर रीसेट करें?'}
+ en:{today:'Today',yday:'Yesterday',dago:'days ago',last:'Last',edit:'✏️ Edit Manually',respeak:'🎤 Re-speak',nop:'Samajh nahi aaya — dobara boliye',ambig:'Multiple matches — pick one (open Counter Ledger)',noamt:'Amount samajh nahi aaya — kitne rupaye likhne hain?',nofind:'Customer not found',noitem:'Item not found',noqty:'Quantity samajh nahi aayi',which:'Kaunse',newe:'New Entry',name:'Name',tag:'Landmark',save:'Save',listen:'Suno (Listen)',start:'Start Using BolKhata →',next:'Next →',idle:'Press Tap to Speak…',lis:'Listening…',nomic:'Speech not supported here — use the demo chips or type below',dup:'Duplicate entry detected — ',dup2:' already logged just now',force:'Force Save Anyway',cancel:'Cancel',done:'✓ Executed on Ledger',confirm:'Reset all data to the demo dataset?'},
+ hi:{today:'आज',yday:'कल',dago:'दिन पहले',last:'आखिरी',edit:'✏️ हाथ से बदलें',respeak:'🎤 फिर बोलें',nop:'समझ नहीं आया — दोबारा बोलिए',ambig:'कई मिले — एक चुनिए',noamt:'राशि समझ नहीं आई — कितने रुपये लिखने हैं?',nofind:'ग्राहक नहीं मिला',noitem:'सामान नहीं मिला',noqty:'मात्रा समझ नहीं आई',which:'कौन से',newe:'नई एंट्री',name:'नाम',tag:'पहचान',save:'सेव',listen:'सुनो',start:'BolKhata शुरू करें →',next:'आगे →',idle:'बोलने के लिए टैप करें…',lis:'सुन रहा हूँ…',nomic:'यहाँ स्पीच उपलब्ध नहीं — डेमो चिप्स या टाइप करें',dup:'डुप्लिकेट एंट्री — ',dup2:' अभी दर्ज हो चुके हैं',force:'फिर भी सेव करें',cancel:'रद्द',done:'✓ खाते में दर्ज',confirm:'सारा डेटा डेमो पर रीसेट करें?'}
 };
 const T = k => DY[S.lang][k] || DY.en[k] || k;
 const TUT = {
- en:[['1 · Tap & Speak — Bolo','Hold or tap the lavender mic (or press Spacebar) and speak in Hinglish. BolKhata never listens all the time, so a mischievous customer cannot add fake entries.'],
+ en:[['1 · Tap & Speak — Bolo','Hold or tap the lavender mic (or press Spacebar) and speak in Hinglish. Tap again to finish. BolKhata never listens all the time, so a mischievous customer cannot add fake entries.'],
      ['2 · Try a Live Command','Tap a chip. It runs on the real ledger behind this card.'],
      ['3 · Fix, Edit & Check Stats','After every command an 8-second bar lets you Edit Manually or Re-speak. Open Statistics for monthly/yearly charts, and Settings for Dark Mode and Hindi.']],
- hi:[['1 · टैप करें और बोलें','बैंगनी माइक को दबाकर रखें या टैप करें (या Spacebar) और हिंग्लिश में बोलें। BolKhata हमेशा नहीं सुनता, इसलिए शरारती ग्राहक नकली एंट्री नहीं डाल सकते।'],
+ hi:[['1 · टैप करें और बोलें','बैंगनी माइक को दबाकर रखें या टैप करें (या Spacebar) और हिंग्लिश में बोलें। खत्म करने के लिए फिर टैप करें। BolKhata हमेशा नहीं सुनता, इसलिए शरारती ग्राहक नकली एंट्री नहीं डाल सकते।'],
      ['2 · लाइव कमांड आज़माएँ','किसी चिप को टैप करें। यह पीछे असली खाते पर चलती है।'],
      ['3 · सुधारें, बदलें, आँकड़े देखें','हर कमांड के बाद 8 सेकंड तक हाथ से बदलें या फिर बोलें। आँकड़े टैब में चार्ट हैं और सेटिंग्स में डार्क मोड व हिंदी।']]
 };
@@ -67,7 +67,7 @@ function chime() {
 function go(v) {
   $$('.view').forEach(e => { if (e.id !== 'v-' + v) { e.classList.remove('show'); setTimeout(() => { if (!e.classList.contains('show')) e.classList.remove('active'); }, 260); } });
   const e = $('#v-' + v); e.classList.add('active'); requestAnimationFrame(() => requestAnimationFrame(() => e.classList.add('show')));
-  $$('.tabs [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === v));
+  $$('#side [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === v)); openSide(false);
   $('#dock').hidden = v !== 'counter'; window.scrollTo({ top: 0, behavior: 'smooth' });
   if (v === 'stats') renderStats(); if (v === 'settings') renderSet();
 }
@@ -239,14 +239,18 @@ async function one(a, inline) {
 /* ---------- voice: recognition + waveform ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let listening = false, rec = null, stream = null, analyser = null, actx = null, tr = '', t0 = 0, skipUp = false;
+let alts = [], micLang = localStorage.getItem('bk_mlang') || 'hi-IN';
+const bestOf = a => { let b = a[0] || '', bs = -1; for (const x of new Set(a)) { if (!x) continue; const p = Parser.parse(x, S.c, S.i), sc = p.length * 3 + p.filter(q => q.amount > 0 || q.qty > 0).length * 2 + p.filter(q => q.customers.length === 1 || q.item).length * 2 - p.filter(q => q.newName || q.newItem).length; if (sc > bs) { bs = sc; b = x; } } return b; };
 function listen() {
   if (listening) { stopL(true); return; }
   try { speechSynthesis.cancel(); } catch (e) {}
   listening = true; tr = ''; t0 = Date.now(); $('#mic').classList.add('rec'); $('#tr').textContent = T('lis');
+  alts = [];
   if (SR) {
-    rec = new SR(); rec.lang = 'en-IN'; rec.interimResults = true;
-    rec.onresult = e => { tr = [...e.results].map(r => r[0].transcript).join(' '); $('#tr').textContent = tr; };
-    rec.onerror = () => stopL(true); rec.onend = () => { if (listening) stopL(false); };
+    rec = new SR(); rec.lang = micLang; rec.interimResults = true; rec.maxAlternatives = 5; rec.continuous = true;
+    rec.onresult = e => { alts = Array.from({ length: 5 }, (_, k) => [...e.results].map(r => (r[k] || r[0]).transcript).join(' ').trim()); tr = alts[0]; $('#tr').textContent = tr; };
+    rec.onerror = ev => { if (ev.error === 'no-speech' || ev.error === 'aborted') return; $('#tr').textContent = 'Mic error: ' + ev.error; stopL(true); };
+    rec.onend = () => { if (listening) stopL(false); };
     try { rec.start(); } catch (e) {}
   } else toast(T('nomic'));
   if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) navigator.mediaDevices.getUserMedia({ audio: true }).then(s => {
@@ -259,13 +263,13 @@ function stopL(cancel) {
   try { rec && rec.stop(); } catch (e) {}
   if (stream) stream.getTracks().forEach(x => x.stop()); if (actx) actx.close().catch(() => {}); stream = analyser = actx = null;
   if (cancel) { $('#tr').textContent = T('idle'); return; }
-  setTimeout(() => { const x = tr.trim(); $('#tr').textContent = x || T('idle'); if (x) run(x); }, 350);
+  setTimeout(() => { const x = bestOf(alts.length ? alts : [tr]).trim(); $('#tr').textContent = x || T('idle'); if (x) run(x); }, 600);
 }
 function demo(text) {
   if (listening) stopL(true); listening = true; $('#mic').classList.add('rec'); let i = 0;
   const iv = setInterval(() => { i += 2; $('#tr').textContent = text.slice(0, i); if (i >= text.length) { clearInterval(iv); listening = false; $('#mic').classList.remove('rec'); run(text); } }, 25);
 }
-const micDown = () => { if (listening) { stopL(true); skipUp = true; return; } listen(); };
+const micDown = () => { if (listening) { stopL(false); skipUp = true; return; } listen(); };
 const micUp = () => { if (skipUp) { skipUp = false; return; } if (listening && Date.now() - t0 > 500) stopL(false); };
 const cv = $('#wave'), wg = cv.getContext('2d'); let lv = 0;
 function wave(ts) {
@@ -298,7 +302,7 @@ const TC = {
 
 /* ---------- wiring ---------- */
 $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
-$$('.replay').forEach(b => b.onclick = () => TC.show(1));
+$$('.replay').forEach(b => b.onclick = () => { openSide(false); TC.show(1); });
 $('#tryTut').onclick = () => { go('counter'); TC.show(1); };
 $('#tnext').onclick = () => TC.move(1); $('#tback').onclick = () => TC.move(-1); $('#tskip').onclick = () => TC.hide(); $('#tx').onclick = () => TC.hide();
 $('#tut').onclick = e => { if (e.target === $('#tut')) TC.hide(); };
@@ -321,13 +325,38 @@ $('#chips').innerHTML = DEMO.map((d, i) => `<button class="pill" data-d="${i}">$
 $$('#chips [data-d]').forEach(b => b.onclick = () => demo(DEMO[b.dataset.d][1]));
 const mic = $('#mic'); mic.onpointerdown = e => { e.preventDefault(); micDown(); }; mic.onpointerup = micUp; mic.onpointercancel = micUp;
 const spaceOK = () => $('#v-counter').classList.contains('show') && !TC.isOpen && !$('#modal').classList.contains('open') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-addEventListener('keydown', e => { if (e.key === 'Escape' && TC.isOpen) { TC.hide(); return; } if (e.code === 'Space' && !e.repeat && spaceOK()) { e.preventDefault(); micDown(); } });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (TC.isOpen) TC.hide(); openSide(false); return; }
+  if (e.code === 'Space' && !e.repeat && spaceOK()) { e.preventDefault(); micDown(); }
+});
 addEventListener('keyup', e => { if (e.code === 'Space' && spaceOK()) { e.preventDefault(); micUp(); } });
 $('#ch').onmousemove = e => { const r = $('#ch').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, b = bars.find(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h), t = $('#tip');
   if (b) { t.textContent = b.txt; t.style.display = 'block'; t.style.left = e.clientX + 12 + 'px'; t.style.top = e.clientY + 12 + 'px'; } else t.style.display = 'none'; };
 $('#ch').onmouseleave = () => $('#tip').style.display = 'none';
 (() => { const s = 'Ramesh Sharma ke 140 rupaye udhaar likho aur 2 packet doodh kam karo', el = $('#tw'), pv = $('#pv'); let i = 0;
   setInterval(() => { i = (i + 1) % (s.length + 40); el.textContent = s.slice(0, Math.min(i, s.length)); pv.classList.toggle('on', i >= s.length); }, 60); })();
+
+/* sidebar */
+const side = $('#side'), scrim = $('#scrim');
+function openSide(o) { side.classList.toggle('open', o); scrim.classList.toggle('open', o); $('#burger').setAttribute('aria-expanded', o); }
+$('#burger').onclick = () => openSide(!side.classList.contains('open'));
+$('#sclose').onclick = scrim.onclick = () => openSide(false);
+
+/* mic language + typed fallback */
+const ml = $('#mlang'), sl = () => ml.textContent = '🎙 ' + (micLang === 'hi-IN' ? 'Hindi mic (हिं)' : 'English-India mic');
+ml.onclick = () => { micLang = micLang === 'hi-IN' ? 'en-IN' : 'hi-IN'; localStorage.setItem('bk_mlang', micLang); sl(); }; sl();
+$('#typed').onkeydown = e => { if (e.key === 'Enter' && e.target.value.trim()) { run(e.target.value.trim()); e.target.value = ''; } };
+
+/* landing liveliness */
+const MQ = ['Ramesh Sharma +₹140 udhaar','Doodh −2 packet','Sunita Devi jama ₹300','Cheeni −0.5 kg','Imran Shaikh ka hisaab','Atta +20 kg aaya','Priya Nair settle ₹600'];
+$('.mq').innerHTML = [...MQ, ...MQ].map(x => `<span>● ${x}</span>`).join('');
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting || e.target.classList.contains('in')) return; e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(n => roll(n, +n.dataset.count, x => Math.round(x) + n.dataset.suf));
+}), { threshold: .2 });
+$$('.rv').forEach(e => io.observe(e));
+$$('.tilt').forEach(c => { c.onmousemove = e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-3px)`; }; c.onmouseleave = () => c.style.transform = ''; });
+$$('[data-say]').forEach(b => b.onclick = () => { go('counter'); setTimeout(() => demo(b.dataset.say), 600); });
 
 theme(); applyLang(); go('home'); requestAnimationFrame(wave);
 })();
